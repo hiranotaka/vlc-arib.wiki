@@ -38,7 +38,7 @@ h2. テスト
 
 ファイルから読み込む場合は、
 
-<pre>./vlc /path/to/tsfile</pre>
+<pre>./vlc /path/to/hoge.ts</pre>
 
 DVB デバイスから読み込む場合は
 
