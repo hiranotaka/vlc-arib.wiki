@@ -27,16 +27,16 @@ h2. ビルド
 libavformat-dev  libswscale-dev libglu1-mesa-dev libfribidi-dev libxext-dev libgl1-mesa-dev libqt4-dev libdvbpsi5-dev あたりです。
 libdvbpsi4-dev では configure が通りません。
 
-手順はいつものとおり。まず bootstrap 。
+手順はいつものとおり。まず bootstrap します。
 
 <pre>./bootstrap</pre>
 
-次に適当にオプションを付けて configure 
+次に適当にオプションを付けて configure します。
 vlc-arib の機能を利用するには必ず --enable-arib は付けて下さい。
 
 <pre>./configure --enable-arib --enable-faad</pre>
 
-そして make 。
+そして make します。
 
 <pre>make -j4</pre>
 
