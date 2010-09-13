@@ -1,14 +1,17 @@
 h1. vlc-arib
 
-"VLC media player":http://www.videolan.org/vlc/ の派生版で 各種 ARIB 規格 (文字符号化方式、アクセスコントロール等)に対応させたものです。
+"VLC media player":http://www.videolan.org/vlc/ の派生版で
+各種 ARIB 規格 (文字符号化方式、アクセスコントロール等)に対応させたものです。
 
 !http://2sen.dip.jp/cgi-bin/dtvup/source/up0107.png!
 
-一部の文字が化けてるのはフォントが無いためです。例えば字を四角形で囲んだ文字は U+1F21E にマップしています。誰かフォントを作ってください。
+一部の文字が化けてるのはフォントが無いためです。
+例えば字を四角形で囲んだ文字は U+1F21E にマップしています。誰かフォントを作ってください。
 
 h2. ソースコードの入手
 
-vlc-arib は現在 "git":http://git-scm.com/ で管理されています。開発マシンに git をインストールした上で次のコマンドを叩いてください。
+vlc-arib は現在 "git":http://git-scm.com/ で管理されています。
+開発マシンに git をインストールした上で次のコマンドを叩いてください。
 
 <pre>$ git clone git://github.com/hiranotaka/vlc-arib.git</pre>
 
@@ -20,13 +23,16 @@ vlc-arib は現在 "git":http://git-scm.com/ で管理されています。開�
 
 h2. ビルド
 
-ビルドに必要なパッケージは Debian では build-essential autoconf libtool libgcrypt11-dev libtool libdbus-1-dev libmad0-dev libavcodec-dev libavformat-dev  libswscale-dev libglu1-mesa-dev libfribidi-dev libxext-dev libgl1-mesa-dev libqt4-dev libdvbpsi5-dev あたりです。 libdvbpsi4-dev では configure が通りません。
+ビルドに必要なパッケージは Debian では build-essential autoconf libtool libgcrypt11-dev libtool libdbus-1-dev libmad0-dev libavcodec-dev
+libavformat-dev  libswscale-dev libglu1-mesa-dev libfribidi-dev libxext-dev libgl1-mesa-dev libqt4-dev libdvbpsi5-dev あたりです。
+libdvbpsi4-dev では configure が通りません。
 
 手順はいつものとおり。まず bootstrap 。
 
 <pre>./bootstrap</pre>
 
-次に適当にオプションを付けて configure 。 vlc-arib の機能を利用するには必ず --enable-arib は付けて下さい。
+次に適当にオプションを付けて configure 
+vlc-arib の機能を利用するには必ず --enable-arib は付けて下さい。
 
 <pre>./configure --enable-arib --enable-faad</pre>
 
@@ -58,4 +64,6 @@ h3. Windows での動作
 
 h3. 本家にパッチを投げない理由
 
-現在のコードは enable-arib 付きでビルドすると日本語以外の符号化方式を殺すなど副作用がある仕様なので投げないでください。私が本家にマージ可能な形式に改善する予定は今のところありません。
+現在のコードは --enable-arib 付きでビルドすると日本語以外の符号化方式を殺すなど
+副作用がある仕様なので投げないでください。
+私が本家にマージ可能な形式に改善する予定は今のところありません。
