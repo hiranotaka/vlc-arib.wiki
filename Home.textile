@@ -1,1 +1,61 @@
-Welcome to the vlc-arib wiki!
+h1. vlc-arib
+
+"VLC media player":http://www.videolan.org/vlc/ の派生版で 各種 ARIB 規格 (文字符号化方式、アクセスコントロール等)に対応させたものです。
+
+!http://2sen.dip.jp/cgi-bin/dtvup/source/up0107.png!
+
+一部の文字が化けてるのはフォントが無いためです。例えば字を四角形で囲んだ文字は U+1F21E にマップしています。誰かフォントを作ってください。
+
+h2. ソースコードの入手
+
+vlc-arib は現在 "git":http://git-scm.com/ で管理されています。開発マシンに git をインストールした上で次のコマンドを叩いてください。
+
+<pre>$ git clone git://github.com/hiranotaka/vlc-arib.git</pre>
+
+これは、一度目のみで、二度目から vlc-arib ディレクトリにて次のコマンドで更新できます。
+
+<pre>$ git pull git://github.com/hiranotaka/vlc-arib.git</pre>
+
+詳しくは git のマニュアルや github.com のマニュアルを参照してください。
+
+h2. ビルド
+
+ビルドに必要なパッケージは Debian では build-essential autoconf libtool libgcrypt11-dev libtool libdbus-1-dev libmad0-dev libavcodec-dev libavformat-dev  libswscale-dev libglu1-mesa-dev libfribidi-dev libxext-dev libgl1-mesa-dev libqt4-dev libdvbpsi5-dev あたりです。 libdvbpsi4-dev では configure が通りません。
+
+手順はいつものとおり。まず bootstrap 。
+
+<pre>./bootstrap</pre>
+
+次に適当にオプションを付けて configure 。 vlc-arib の機能を利用するには必ず --enable-arib は付けて下さい。
+
+<pre>./configure --enable-arib --enable-faad</pre>
+
+そして make 。
+
+<pre>make -j4</pre>
+
+h2. テスト
+
+ファイルから読み込む場合は、
+
+<pre>./vlc /path/to/tsfile</pre>
+
+DVB デバイスから読み込む場合は
+
+<pre> ./vlc --dvb-adapter=1 --dvb-frequency=539142857</pre>
+
+ただしトランスポート ID 未対応(つまり BS 対応がまだ不完全) です。
+
+h2. その他
+
+h3. Debian / Ubuntu パッケージの作成
+
+私は対応しません。
+
+h3. Windows での動作
+
+パッチは受け取りますがテストはできません。
+
+h3. 本家にパッチを投げない理由
+
+現在のコードは enable-arib 付きでビルドすると日本語以外の符号化方式を殺すなど副作用がある仕様なので投げないでください。私が本家にマージ可能な形式に改善する予定は今のところありません。
