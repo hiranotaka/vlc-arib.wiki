@@ -1,7 +1,7 @@
 h1. vlc-arib
 
 "VLC media player":http://www.videolan.org/vlc/ の派生版で
-各種 ARIB 規格 (文字符号化方式、アクセスコントロール等)に対応させたものです。
+各種 ARIB 規格 (文字符号化方式ARIB-STD-B24、アクセスコントロールARIB-STD-B25等)に対応させたものです。
 
 !http://2sen.dip.jp/cgi-bin/dtvup/source/up0107.png!
 
