@@ -1,0 +1,1 @@
+Welcome to the vlc-arib wiki!
