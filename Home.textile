@@ -23,8 +23,7 @@ vlc-arib は現在 "git":http://git-scm.com/ で管理されています。
 
 h2. ビルド
 
-ビルドに必要なパッケージは Debian では build-essential autoconf libtool libgcrypt11-dev libtool libdbus-1-dev libmad0-dev libavcodec-dev
-libavformat-dev  libswscale-dev libglu1-mesa-dev libfribidi-dev libxext-dev libgl1-mesa-dev libqt4-dev libdvbpsi5-dev libpcsclite-dev あたりです。
+ビルドに必要なパッケージは Debian では build-essential autoconf automake libgcrypt11-dev libtool libdbus-1-dev libmad0-dev libavcodec-dev libavformat-dev  libswscale-dev libglu1-mesa-dev libfribidi-dev libxext-dev libgl1-mesa-dev libqt4-dev libdvbpsi5-dev libpcsclite-dev あたりです。
 
 手順はいつものとおり。まず bootstrap します。
 
