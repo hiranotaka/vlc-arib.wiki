@@ -42,16 +42,36 @@ h2. テスト
 
 ファイルから読み込む場合は、
 
-<pre>./vlc /path/to/hoge.ts</pre>
+<pre>./vlc /path/to/foo.ts</pre>
 
-DVB デバイスから読み込む場合は
+DVB デバイス (ISDB-T) から読み込む場合は
 
-<pre> ./vlc --dvb-adapter=1 --dvb-frequency=539142857</pre>
+<pre> ./vlc isdb-t://adapter=1:frequency=557142857</pre>
 
-ただしトランスポート ID 未対応(つまり BS 対応がまだ不完全) です。
+DVB デバイス (ISDB-S) から読み込む場合は
+
+<pre> ./vlc isdb-s://adapter=0:frequency=1318000000:ts-id=0x40f1</pre>
 
 少なくとも30 秒以上、十分なデータを食わせてから [Tools]-[Codecs Information] メニューを開くと
 EPG データが表示されているかと思います。
+
+h2. プレイリスト
+
+繰り返し試すには、プレイリストを作っておくと便利です。
+
+<pre>
+#EXTM3U
+
+#EXTINF:0,NHK東京 総合
+isdb-t://adapter=1:frequency=557142857
+
+#EXTINF:0,NHK BS-1
+isdb-s://adapter=0:frequency=1318000000:ts-id=0x40f1
+</pre>
+
+という内容のファイルを拡張子 .m3u8 で作り、
+
+<pre>./vlc /path/to/foo.m3u8</pre>
 
 h2. その他
 
