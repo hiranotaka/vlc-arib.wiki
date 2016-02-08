@@ -3,11 +3,6 @@ h1. vlc-arib
 "VLC media player":http://www.videolan.org/vlc/ の派生版で
 各種 ARIB 規格 (文字符号化方式ARIB-STD-B24、アクセスコントロールARIB-STD-B25等)に対応させたものです。
 
-!http://2sen.dip.jp/cgi-bin/dtvup/source/up0107.png!
-
-一部の文字が化けてるのはフォントが無いためです。
-例えば字を四角形で囲んだ文字は U+1F21E にマップしています。誰かフォントを作ってください。
-
 h2. ソースコードの入手
 
 vlc-arib は現在 "git":http://git-scm.com/ で管理されています。
@@ -21,18 +16,27 @@ vlc-arib は現在 "git":http://git-scm.com/ で管理されています。
 
 詳しくは git のマニュアルや github.com のマニュアルを参照してください。
 
+2.2.0-git をベースにした開発は master ブランチで, 2.2.2 をベースにした開発は 2.2.2 ブランチで行っています。
+
 h2. ビルド
 
-ビルドに必要なパッケージは Debian では build-essential autoconf automake libgcrypt11-dev libtool libdbus-1-dev libmad0-dev libavcodec-dev libavformat-dev  libswscale-dev libglu1-mesa-dev libfribidi-dev libxext-dev libgl1-mesa-dev libqt4-dev libdvbpsi-dev libpcsclite-dev あたりです。
+まず、ビルドに必要なパッケージをインストールします。 Debian では、
 
-手順はいつものとおり。まず bootstrap します。
+<pre>
+apt-get build-dep vlc
+apt-get install libpcsclite-dev
+</pre>
+
+で大丈夫です。
+
+bootstrap します。
 
 <pre>./bootstrap</pre>
 
-次に適当にオプションを付けて configure します。
+configure します。
 vlc-arib の機能を利用するには必ず --enable-arib は付けて下さい。
 
-<pre>./configure --enable-arib --enable-faad --enable_dvbpsi</pre>
+<pre>./configure --enable-arib</pre>
 
 そして make します。
 
@@ -75,11 +79,11 @@ isdb-s://adapter=0:frequency=1318000000:ts-id=0x40f1
 
 h2. その他
 
-h3. 番組の変わり目で音が出なくなることがある
+h3. 番組の変わり目で音声が断続的に切れるようになる
 
 本家 VLC の問題です。一旦音声を disable にして enable して下さい。
 
-h3. 一部のニヶ国放送で音が出ない
+h3. ニヶ国放送で主音声・副音声を切り替えられない
 
 本家 VLC の問題です。独自に修正する予定です。
 
