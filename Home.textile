@@ -87,7 +87,7 @@ isdb-s://adapter=0:frequency=1318000000:ts-id=0x40f1
 
 また画面に表示させずにファイルに保存することもできます。
 
-<pre> ./vlc isdb-s://adapter=0:frequency=1318000000:ts-id=0x40f1 --sout=file/ts:bar.mpeg</pre>
+<pre> ./vlc -I dummy --run-time=10 --sout=file/ts:bar.mpeg isdb-s://adapter=0:frequency=1318000000:ts-id=0x40f1 vlc://quit</pre>
 
 h2. その他
 
