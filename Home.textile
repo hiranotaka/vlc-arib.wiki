@@ -87,7 +87,7 @@ isdb-s://adapter=0:frequency=1318000000:ts-id=0x40f1
 
 とします。
 
-また画面に表示させずにファイルに保存することもできます。
+また、 DVB デバイスから読み込み、画面に表示させずにファイルに保存することもできます。
 
 <pre> ./vlc -I dummy --run-time=10 --sout=file/ts:/path/to/bar.mpeg isdb-s://adapter=0:frequency=1318000000:ts-id=0x40f1 vlc://quit</pre>
 
