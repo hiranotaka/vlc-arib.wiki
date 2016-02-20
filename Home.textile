@@ -3,9 +3,12 @@ h1. vlc-arib
 "VLC media player":http://www.videolan.org/vlc/ の派生版で
 各種 ARIB 規格 (文字符号化方式ARIB-STD-B24、アクセスコントロールARIB-STD-B25等)に対応させたものです。
 
-h2. 上流にマージされている aribb25 stream filter との違い
+h2. aribcam ストリームフィルタとの違い
 
-上流にマージされている aribb25 stream filter は 2016 年現在DVB デバイスでは動作しません。
+2014 年 10 月に上流にマージされた aribcam ストリームフィルタはストリーム ID の制御に対応していないため、
+2016 年 2 月現在　Linux DVB デバイスでは動作しません。
+
+当派生版はストリームフィルタではなくデマルチプレクサの一部として CAM を実装することで、ストリーム ID の制御に対応しています。
 
 h2. ソースコードの入手
 
@@ -93,7 +96,7 @@ isdb-s://adapter=0:frequency=1318000000:ts-id=0x40f1
 
 <pre> ./vlc -I dummy --run-time=10 --sout=file/ts:bar.mpeg isdb-s://adapter=0:frequency=1318000000:ts-id=0x40f1 vlc://quit</pre>
 
-h2. その他
+h2. 既知の問題
 
 h3. 番組の変わり目で音声が断続的に切れるようになる
 
@@ -103,6 +106,8 @@ h3. 番組の変わり目で音声が断続的に切れるようになる
 h3. ニヶ国放送で主音声・副音声が同時に聞こえる
 
 本家 VLC の問題と思われます。
+
+h2. 開発方針
 
 h3. Debian / Ubuntu パッケージの作成
 
