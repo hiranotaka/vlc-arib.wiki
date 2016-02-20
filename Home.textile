@@ -1,19 +1,16 @@
 h1. vlc-arib
 
-"VLC media player":http://www.videolan.org/vlc/ の派生版で
-各種 ARIB 規格 (文字符号化方式ARIB-STD-B24、アクセスコントロールARIB-STD-B25等)に対応させたものです。
+"VLC media player":http://www.videolan.org/vlc/ の派生版で、各種 ARIB 規格 (文字符号化方式ARIB-STD-B24、アクセスコントロールARIB-STD-B25等)に対応させたものです。
 
 h2. aribcam ストリームフィルタとの違い
 
-2014 年 10 月に上流にマージされた aribcam ストリームフィルタはストリーム ID の制御に対応していないため、
-2016 年 2 月現在　Linux DVB デバイスでは動作しません。
+2014 年 10 月に上流にマージされた aribcam ストリームフィルタはストリーム ID の制御に対応していないため、 2016 年 2 月現在　Linux DVB デバイスでは動作しません。
 
 当派生版はストリームフィルタではなくデマルチプレクサの一部として CAM を実装することで、ストリーム ID の制御に対応しています。
 
 h2. ソースコードの入手
 
-vlc-arib は現在 "git":http://git-scm.com/ で管理されています。
-開発マシンに git をインストールした上で次のコマンドを叩いてください。
+vlc-arib は現在 "git":http://git-scm.com/ で管理されています。開発マシンに git をインストールした上で次のコマンドを叩いてください。
 
 <pre>$ git clone git://github.com/hiranotaka/vlc-arib.git</pre>
 
@@ -48,8 +45,7 @@ bootstrap します。
 
 <pre>./bootstrap</pre>
 
-configure します。
-vlc-arib の機能を利用するには必ず --enable-arib は付けて下さい。
+configure します。 vlc-arib の機能を利用するには必ず --enable-arib は付けて下さい。
 
 <pre>./configure --enable-arib</pre>
 
@@ -71,8 +67,7 @@ DVB デバイス (ISDB-S) から読み込む場合は
 
 <pre> ./vlc isdb-s://adapter=0:frequency=1318000000:ts-id=0x40f1</pre>
 
-少なくとも30 秒以上、十分なデータを食わせてから [Tools]-[Program Menu] メニューを開くと
-EPG データが表示されているかと思います。
+少なくとも30 秒以上、十分なデータを食わせてから [Tools]-[Program Menu] メニューを開くと EPG データが表示されているかと思います。
 
 繰り返し試すには、プレイリストを作っておくと便利です。
 
@@ -100,8 +95,7 @@ h2. 既知の問題
 
 h3. 番組の変わり目で音声が断続的に切れるようになる
 
-本家 VLC の問題と思われます。
-一旦音声を disable にして enable して下さい。
+本家 VLC の問題と思われます。一旦音声を disable にして enable して下さい。
 
 h3. ニヶ国放送で主音声・副音声が同時に聞こえる
 
@@ -119,5 +113,4 @@ h3. Windows での動作
 
 h3. 本家にパッチを投げない理由
 
-現在のコードは --enable-arib 付きでビルドすると日本語以外の符号化方式を殺すなど副作用があります。
-当面改善する予定はありません。
+現在のコードは --enable-arib 付きでビルドすると日本語以外の符号化方式を殺すなど副作用があります。当面改善する予定はありません。
