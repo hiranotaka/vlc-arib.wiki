@@ -57,7 +57,7 @@ h2. テスト
 
 ファイルから読み込む場合は、
 
-<pre>./vlc /path/to/foo.ts</pre>
+<pre>./vlc /path/to/foo.mpeg</pre>
 
 DVB デバイス (ISDB-T) から読み込む場合は
 
@@ -89,7 +89,7 @@ isdb-s://adapter=0:frequency=1318000000:ts-id=0x40f1
 
 また画面に表示させずにファイルに保存することもできます。
 
-<pre> ./vlc -I dummy --run-time=10 --sout=file/ts:bar.mpeg isdb-s://adapter=0:frequency=1318000000:ts-id=0x40f1 vlc://quit</pre>
+<pre> ./vlc -I dummy --run-time=10 --sout=file/ts:/path/to/bar.mpeg isdb-s://adapter=0:frequency=1318000000:ts-id=0x40f1 vlc://quit</pre>
 
 h2. 既知の問題
 
