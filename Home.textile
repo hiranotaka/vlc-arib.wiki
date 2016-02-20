@@ -3,6 +3,10 @@ h1. vlc-arib
 "VLC media player":http://www.videolan.org/vlc/ の派生版で
 各種 ARIB 規格 (文字符号化方式ARIB-STD-B24、アクセスコントロールARIB-STD-B25等)に対応させたものです。
 
+h2. 上流にマージされている aribb25 stream filter との違い
+
+上流にマージされている aribb25 stream filter は 2016 年現在DVB デバイスでは動作しません。
+
 h2. ソースコードの入手
 
 vlc-arib は現在 "git":http://git-scm.com/ で管理されています。
