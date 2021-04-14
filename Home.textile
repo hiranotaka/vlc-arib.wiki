@@ -2,6 +2,8 @@ h1. vlc-arib
 
 "VLC media player":http://www.videolan.org/vlc/ の派生版で、各種 ARIB 規格 (文字符号化方式ARIB-STD-B24、アクセスコントロールARIB-STD-B25等)に対応させたものです。
 
+このレポジトリは、VLC 2.0.x の派生版で、現在メンテナンスは行っておりません。 VLC 3.0.x の派生版は、 https://github.com/hiranotaka/vlc-3.0-arib をご参照ください。
+
 h2. aribcam ストリームフィルタとの違い
 
 2014 年 10 月に上流にマージされた aribcam ストリームフィルタは PES フィルタの制御に対応していないため、 2016 年 2 月現在　Linux DVB デバイスでは動作しません。
